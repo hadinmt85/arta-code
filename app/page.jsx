@@ -45,16 +45,21 @@ const marqueeItems = [
 const faDigits = (value) =>
   String(value).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
 
+const marqueeSets = Array.from({ length: 5 }, () => marqueeItems).flat();
+
 function Ticker() {
-  const items = [...marqueeItems, ...marqueeItems];
   return (
     <div className="ticker" aria-hidden="true">
       <div className="ticker__track">
-        {items.map((item, index) => (
-          <span className="ticker__item" key={`${item}-${index}`}>
-            {item}
-            <StarIcon size={14} />
-          </span>
+        {[0, 1].map((group) => (
+          <div className="ticker__group" key={group}>
+            {marqueeSets.map((item, index) => (
+              <span className="ticker__item" key={`${group}-${index}-${item}`}>
+                {item}
+                <StarIcon size={14} />
+              </span>
+            ))}
+          </div>
         ))}
       </div>
     </div>

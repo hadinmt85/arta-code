@@ -761,11 +761,19 @@ ul {
 .ticker__track {
   display: flex;
   width: max-content;
-  animation: marquee 30s linear infinite;
+  animation: marquee 100s linear infinite;
+  will-change: transform;
+}
+
+.ticker__group {
+  display: flex;
+  flex: none;
+  align-items: center;
 }
 
 .ticker__item {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 18px;
   padding-inline-end: 18px;
@@ -784,7 +792,7 @@ ul {
     transform: translateX(0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translateX(50%);
   }
 }
 
