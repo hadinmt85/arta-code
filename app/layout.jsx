@@ -1,11 +1,20 @@
+import "@fontsource/vazirmatn/300.css";
 import "@fontsource/vazirmatn/400.css";
 import "@fontsource/vazirmatn/500.css";
 import "@fontsource/vazirmatn/600.css";
 import "@fontsource/vazirmatn/700.css";
 import "@fontsource/vazirmatn/800.css";
 import "@fontsource/vazirmatn/900.css";
-import "@fontsource/lalezar/400.css";
+import "@fontsource/noto-kufi-arabic/300.css";
+import "@fontsource/noto-kufi-arabic/400.css";
+import "@fontsource/noto-kufi-arabic/500.css";
+import "@fontsource/noto-kufi-arabic/700.css";
+import "@fontsource/noto-kufi-arabic/900.css";
+import "@fontsource/space-grotesk/400.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/700.css";
 import "./globals.css";
+import ScrollProgress from "./components/scroll-progress";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -44,8 +53,8 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#f4ead8",
-  colorScheme: "light",
+  themeColor: "#06070d",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }) {
@@ -55,6 +64,19 @@ export default function RootLayout({ children }) {
         <a className="skip-link" href="#main">
           رفتن به محتوای اصلی
         </a>
+
+        <div className="aurora-bg" aria-hidden="true">
+          <span className="aurora-blob aurora-blob--1" />
+          <span className="aurora-blob aurora-blob--2" />
+          <span className="aurora-blob aurora-blob--3" />
+        </div>
+        <div className="noise-layer" aria-hidden="true" />
+        <ScrollProgress />
+        <div className="page-intro" aria-hidden="true">
+          <span>ARTA CODE</span>
+          <small>DIGITAL EXPERIENCES / ARDEBIL</small>
+        </div>
+
         {children}
       </body>
     </html>
