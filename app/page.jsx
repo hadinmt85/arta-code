@@ -1,439 +1,398 @@
-import Link from "next/link";
-import SiteHeader from "./components/site-header";
-import SiteFooter from "./components/site-footer";
-import SectionHead from "./components/section-head";
-import Portfolio from "./components/portfolio";
-import Faq from "./components/faq";
-import ContactForm from "./components/contact-form";
-import MemberPhoto from "./components/member-photo";
-import {
-  ArrowIcon,
-  CheckIcon,
-  ClockIcon,
-  PhoneIcon,
-  PinIcon,
-  StarIcon,
-  TelegramIcon,
-  UserIcon,
-  UsersIcon,
-} from "./components/icons";
-import {
-  businessTypes,
-  included,
-  services,
-  steps,
-  team,
-  values,
-} from "./data";
+import ViraHeader from "./components/vira-header";
+import ViraFooter from "./components/vira-footer";
+import TeamSlider from "./components/team-slider";
+import ViraPortfolio from "./components/vira-portfolio";
+import ViraFaq from "./components/vira-faq";
+import ViraContactForm from "./components/vira-contact-form";
+import { ServiceIcon, ArrowLeft, ArrowUpLeft } from "./components/vira-icons";
+import { steps, team, values } from "./data";
 
-const valueIcons = {
-  user: UserIcon,
-  users: UsersIcon,
-  pin: PinIcon,
-};
+const services = [
+  {
+    title: "طراحی وب سایت",
+    desc: "طراحی زیبا و کارآمد متناسب با کسب‌وکار شما",
+    icon: "monitor",
+    hue: 0,
+  },
+  {
+    title: "فروشگاه اینترنتی",
+    desc: "فروشگاه آنلاین با پرداخت، سبد خرید و مدیریت سفارش",
+    icon: "cart",
+    hue: 1,
+  },
+  {
+    title: "طراحی رابط کاربری",
+    desc: "طراحی رابط و تجربهٔ کاربری حرفه‌ای و اختصاصی",
+    icon: "pen",
+    hue: 2,
+  },
+  {
+    title: "منوی آنلاین",
+    desc: "منوی دیجیتال کافه و رستوران، فارسی و مناسب گوشی",
+    icon: "book",
+    hue: 3,
+  },
+  {
+    title: "ربات تلگرام",
+    desc: "ربات سفارش، پشتیبانی و اطلاع‌رسانی در تلگرام",
+    icon: "bot",
+    hue: 0,
+  },
+  {
+    title: "پنل مدیریت",
+    desc: "پنل مدیریت فارسی برای کنترل کامل محتوا",
+    icon: "panel",
+    hue: 1,
+  },
+  {
+    title: "صفحهٔ فرود",
+    desc: "صفحهٔ فرود سریع برای کمپین‌های تبلیغاتی",
+    icon: "target",
+    hue: 2,
+  },
+  {
+    title: "نگهداری و میزبانی",
+    desc: "پشتیبانی، نگهداری و میزبانی امن سایت",
+    icon: "server",
+    hue: 3,
+  },
+];
 
-const marqueeItems = [
-  "سایت شرکتی",
-  "فروشگاه اینترنتی",
-  "منوی آنلاین",
-  "ربات تلگرام",
-  "طراحی رابط کاربری",
-  "پنل مدیریت",
-  "پشتیبانی",
+const stats = [
+  { value: "+۷", label: "متخصص کنار هم", icon: "users" },
+  { value: "+۵", label: "پروژهٔ منتشرشده", icon: "folder" },
+  { value: "۱۰۰٪", label: "طراحی اختصاصی", icon: "shield" },
+];
+
+const clientLogos = [
+  { en: "FESQELY", fa: "فسقلی‌شاپ" },
+  { en: "KAFEYAR", fa: "کافه‌یار" },
+  { en: "HADI DIGITAL", fa: "هادی دیجیتال" },
+  { en: "ANDISHEH ARTA", fa: "اندیشه آرتا" },
+  { en: "PRICE COMPARE", fa: "مقایسه قیمت" },
+  { en: "MENU ONLINE", fa: "منوی آنلاین" },
+  { en: "ARTA CODE", fa: "آرتا کد" },
+  { en: "ARDEBIL", fa: "اردبیل" },
+];
+
+const plans = [
+  {
+    tone: 0,
+    title: "وب سایت شرکتی",
+    desc: "مناسب برای معرفی حرفه‌ای کسب‌وکار",
+    badge: "مناسب کسب‌وکار",
+    features: [
+      "طراحی وب سایت اختصاصی",
+      "پنل مدیریت فارسی",
+      "نمایش درست روی گوشی",
+      "ثبت دامنه و هاست",
+      "گواهی امنیتی SSL",
+      "آموزش و پشتیبانی بعد از تحویل",
+    ],
+  },
+  {
+    tone: 1,
+    title: "وب سایت فروشگاهی",
+    desc: "راه‌اندازی فروشگاه آنلاین حرفه‌ای",
+    badge: "پرفروش",
+    features: [
+      "طراحی فروشگاه اینترنتی",
+      "سبد خرید و درگاه پرداخت",
+      "مدیریت محصولات و سفارش‌ها",
+      "پیامک سفارش برای مشتری",
+      "دامنه، هاست و SSL",
+      "پشتیبانی و به‌روزرسانی",
+    ],
+  },
+  {
+    tone: 2,
+    title: "وب سایت اختصاصی",
+    desc: "طراحی سفارشی مطابق نیاز کسب‌وکار",
+    badge: "کاملاً اختصاصی",
+    features: [
+      "طراحی رابط کاربری اختصاصی",
+      "توسعهٔ سفارشی با Next.js",
+      "پنل مدیریت اختصاصی",
+      "ربات تلگرام و API",
+      "دامنه، هاست و SSL",
+      "پشتیبانی بلندمدت",
+    ],
+  },
+];
+
+const processNotes = [
+  "نیازتان را می‌شنویم و برآورد هزینه و زمان را مکتوب می‌فرستیم.",
+  "طرح صفحه‌ها را می‌بینید و تا تأیید شما اصلاح می‌کنیم.",
+  "سایت را می‌سازیم و نسخهٔ آزمایشی را برای بررسی در اختیارتان می‌گذاریم.",
+  "سایت روی دامنهٔ شما بالا می‌آید و کار با پنل را یاد می‌گیرید.",
+];
+
+const contactMeta = [
+  { icon: "phone", label: "تلفن و واتساپ", value: "به‌زودی اعلام می‌شود" },
+  { icon: "telegram", label: "تلگرام", value: "به‌زودی اعلام می‌شود" },
+  { icon: "pin", label: "محل", value: "اردبیل" },
+  { icon: "clock", label: "ساعت کاری", value: "به‌زودی اعلام می‌شود" },
 ];
 
 const faDigits = (value) =>
   String(value).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
 
-const marqueeSets = Array.from({ length: 5 }, () => marqueeItems).flat();
-
-function Ticker() {
-  return (
-    <div className="ticker" aria-hidden="true">
-      <div className="ticker__track">
-        {[0, 1].map((group) => (
-          <div className="ticker__group" key={group}>
-            {marqueeSets.map((item, index) => (
-              <span className="ticker__item" key={`${group}-${index}-${item}`}>
-                {item}
-                <StarIcon size={14} />
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function HomePage() {
   return (
     <>
-      <SiteHeader />
+      <ViraHeader />
 
-      <main id="main">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="container hero__grid">
-            <div className="hero__copy">
-              <p className="eyebrow">
-                <span className="eyebrow__star" aria-hidden="true">
-                  <StarIcon size={13} />
-                </span>
-                اردبیل · تیم هفت‌نفرهٔ وب
-              </p>
-
-              <h1 className="hero__title" id="hero-title">
-                تیم طراحی و{" "}
-                <span className="hl hl--blue">برنامه‌نویسی وب</span>{" "}
-                <span className="hl-underline">در اردبیل</span>
+      <main id="top">
+        <section className="v-hero">
+          <div className="v-hero-halo" aria-hidden="true" />
+          <div className="v-container v-hero-grid">
+            <div className="v-hero-copy">
+              <h1>
+                <span className="v-hero-line1">آرتا کد،</span>
+                <span className="v-hero-line2">تیم طراحی و برنامه‌نویسی وب در اردبیل</span>
               </h1>
-
-              <p className="hero__lead">
-                سایت شرکتی، فروشگاه اینترنتی، منوی آنلاین و ربات تلگرام برای
-                کسب‌وکارها می‌سازیم.
+              <p className="v-hero-desc">
+                سایت شرکتی، فروشگاه اینترنتی، منوی آنلاین و ربات تلگرام برای کسب‌وکارها
+                می‌سازیم. از اردبیل، همراه کسب‌وکار شما در مسیر رشد دیجیتال.
               </p>
-
-              <div className="hero__actions">
-                <a className="btn btn--orange" href="#contact">
+              <div className="v-actions">
+                <a className="v-btn v-btn-primary" href="#contact">
                   درخواست برآورد
-                  <ArrowIcon />
+                  <ArrowLeft size={17} />
                 </a>
-                <a className="btn" href="#work">
+                <a className="v-btn v-btn-ghost" href="#portfolio">
                   دیدن نمونه‌کارها
                 </a>
               </div>
-
-              <div className="hero-team">
-                <ul className="avatar-stack" aria-label="اعضای تیم">
-                  {team.map((member) => (
-                    <li key={member.slug}>
-                      <MemberPhoto
-                        member={member}
-                        className="avatar-img"
-                        loading="eager"
-                      />
-                    </li>
-                  ))}
-                </ul>
-                <div className="hero-team__text">
-                  <span>هفت نفر، یک تیم</span>
-                  <p>امیررضا، هادی، اصغر، مهدیه، امین، نیما، و بهناز</p>
-                </div>
+              <div className="v-hero-stats">
+                {stats.map((stat) => (
+                  <div className="v-stat" key={stat.label}>
+                    <span className="v-stat-icon" aria-hidden="true">
+                      <ServiceIcon name={stat.icon} size={18} />
+                    </span>
+                    <div>
+                      <strong>{stat.value}</strong>
+                      <small>{stat.label}</small>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="hero__art" aria-hidden="true">
-              <div className="ticket">
-                <div className="ticket__top">
-                  <span>ARTA CODE</span>
-                  <span>NO. 0007</span>
-                </div>
-                <div className="ticket__body">
-                  <div className="ticket__big">۷</div>
-                  <div className="ticket__info">
-                    <strong>یک تیم کامل</strong>
-                    <span>طراحی · فرانت‌اند · بک‌اند</span>
-                    <span>ربات · پشتیبانی</span>
-                  </div>
-                </div>
-                <div className="ticket__perf" />
-                <div className="ticket__bottom">
-                  <span>ARDEBIL / IRAN</span>
-                  <span className="barcode" />
-                </div>
-              </div>
-              <span className="sticker sticker--orange">آمادهٔ پروژه</span>
-              <span className="sticker sticker--blue">۷ تخصص</span>
-              <span className="hero__spark">✳</span>
+            <div className="v-hero-visual">
+              <img
+                className="v-hero-img"
+                src="/images/hero-arta.jpg"
+                alt="نمای طراحی وب‌سایت و پنل اختصاصی آرتا کد"
+                width="1672"
+                height="941"
+                fetchPriority="high"
+              />
             </div>
           </div>
         </section>
 
-        <Ticker />
-
-        <section className="section about" id="about" aria-labelledby="about-title">
-          <div className="container">
-            <SectionHead
-              index="۰۱"
-              kicker="درباره ما"
-              titleId="about-title"
-              title={
-                <>
-                  ما هفت طراح و برنامه‌نویس وب در اردبیل هستیم که به‌عنوان{" "}
-                  <span className="mark">یک تیم</span> کار می‌کنیم.
-                </>
-              }
-            />
-
-            <div className="values">
-              {values.map((value, index) => {
-                const Icon = valueIcons[value.icon];
-                return (
-                  <article
-                    className="value-card"
-                    key={value.title}
-                    style={{ "--accent": value.color }}
-                  >
-                    <span className="value-card__icon" aria-hidden="true">
-                      <Icon size={26} />
-                    </span>
-                    <h3>{value.title}</h3>
-                    <p>{value.text}</p>
-                    <span className="value-card__num" aria-hidden="true">
-                      {faDigits(index + 1)}
-                    </span>
-                  </article>
-                );
-              })}
+        <section className="v-section v-services" id="services">
+          <div className="v-container">
+            <div className="v-heading">
+              <span className="v-section-kicker">WHAT WE DO / 01</span>
+              <h2>خدمات آرتا کد</h2>
+              <p>راهکارهایی کامل برای رشد و توسعه کسب‌وکار شما</p>
             </div>
-          </div>
-        </section>
-
-        <section className="section work" id="work" aria-labelledby="work-title">
-          <div className="container">
-            <SectionHead
-              light
-              index="۰۲"
-              kicker="نمونه‌کارها"
-              titleId="work-title"
-              title="کار هر عضو را جدا هم می‌توانید ببینید"
-              lead="پروژه‌های واقعی تیم و جاهایی که هنوز منتظر نمونه‌کاریم."
-            />
-            <Portfolio />
-          </div>
-        </section>
-
-        <section className="section team" id="team" aria-labelledby="team-title">
-          <div className="container">
-            <SectionHead
-              index="۰۳"
-              kicker="تیم"
-              titleId="team-title"
-              title="با هر کدام مستقیم حرف بزنید"
-              lead="هفت نفر با تخصص‌های مختلف، کنار هم."
-            />
-
-            <div className="team-grid">
-              {team.map((member, index) => (
-                <Link
-                  key={member.slug}
-                  href={`/team/${member.slug}`}
-                  className="team-card"
-                  style={{ "--accent": member.color }}
-                >
-                  <div className="team-card__photo">
-                    {member.lead && (
-                      <span className="team-card__lead">سرپرست تیم</span>
-                    )}
-                    <MemberPhoto
-                      member={member}
-                      className="team-img"
-                      variant="portrait"
-                      width="400"
-                      height="500"
-                      loading={index < 4 ? "eager" : "lazy"}
-                    />
-                  </div>
-                  <div className="team-card__body">
-                    <h3>{member.name}</h3>
-                    <p>{member.role}</p>
-                    <span className="team-card__link">
-                      صفحهٔ شخصی
-                      <ArrowIcon size={16} />
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section
-          className="section services"
-          id="services"
-          aria-labelledby="services-title"
-        >
-          <div className="container">
-            <SectionHead
-              light
-              index="۰۴"
-              kicker="خدمات"
-              titleId="services-title"
-              title="قیمت را بعد از گفت‌وگو برآورد می‌کنیم"
-              lead="از سایت شرکتی تا فروشگاه و ربات؛ هر چه لازم دارید."
-            />
-
-            <div className="services-grid">
-              {services.map((service, index) => (
-                <article
-                  className="service-card"
-                  key={service.title}
-                  style={{ "--accent": service.color }}
-                >
-                  <span className="service-card__num" aria-hidden="true">
-                    {faDigits(index + 1)}
+            <div className="v-services-grid">
+              {services.map((service) => (
+                <article className="v-service-card" key={service.title}>
+                  <span className={`v-service-icon v-hue-${service.hue}`} aria-hidden="true">
+                    <ServiceIcon name={service.icon} size={23} />
                   </span>
                   <h3>{service.title}</h3>
-                  <span className="service-card__arrow" aria-hidden="true">
-                    <ArrowIcon size={22} />
-                  </span>
-                </article>
-              ))}
-            </div>
-
-            <div className="biz">
-              <h3>برای چه کسب‌وکارهایی کار کرده‌ایم</h3>
-              <div className="biz__grid">
-                {businessTypes.map((type) => (
-                  <a
-                    className="biz-card"
-                    key={type.title}
-                    href="#work"
-                    style={{ "--accent": type.color }}
-                  >
-                    <span className="biz-card__title">{type.title}</span>
-                    <span className="biz-card__example">{type.example}</span>
-                    <ArrowIcon size={18} />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="included">
-              <div className="included__intro">
-                <span className="kicker kicker--ink">در هر پروژه</span>
-                <h3>این‌ها همیشه جزو تحویل هستند</h3>
-              </div>
-              <ul className="included__list">
-                {included.map((item) => (
-                  <li key={item}>
-                    <span className="included__check" aria-hidden="true">
-                      <CheckIcon size={16} />
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section
-          className="section process"
-          id="process"
-          aria-labelledby="process-title"
-        >
-          <div className="container">
-            <SectionHead
-              index="۰۵"
-              kicker="روند کار"
-              titleId="process-title"
-              title="از گفت‌وگو تا تحویل"
-              lead="چهار قدم روشن، بدون ابهام."
-            />
-
-            <div className="process-grid">
-              {steps.map((step, index) => (
-                <article
-                  className="step-card"
-                  key={step.title}
-                  style={{ "--accent": step.color }}
-                >
-                  <span className="step-card__num" aria-hidden="true">
-                    {faDigits(index + 1)}
-                  </span>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
+                  <p>{service.desc}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="section faq" id="faq" aria-labelledby="faq-title">
-          <div className="container faq__grid">
-            <div className="faq__intro">
-              <SectionHead
-                index="۰۶"
-                kicker="سؤالات رایج"
-                titleId="faq-title"
-                title="سؤال‌هایتان را جواب می‌دهیم"
-                lead="اگر جواب سوالتان اینجا نبود، مستقیم بپرسید."
-              />
-              <a className="btn btn--ink" href="#contact">
-                سؤال دیگری دارید؟ بپرسید
-                <ArrowIcon />
-              </a>
-              <span className="faq__mark" aria-hidden="true">
-                ؟
+        <section className="v-why" id="about">
+          <div className="v-why-photo" aria-hidden="true">
+            <div className="v-why-collage">
+              {team.slice(0, 4).map((member) => (
+                <img src={member.photo} alt="" key={member.slug} loading="lazy" />
+              ))}
+            </div>
+            <div className="v-why-photo-overlay" />
+          </div>
+
+          <div className="v-container v-why-inner">
+            <div className="v-why-body">
+              <span className="v-why-mark" aria-hidden="true">
+                <img src="/images/arta-logo.svg" alt="" />
               </span>
+              <span className="v-why-kicker">درباره ما</span>
+              <h2>با آرتا کد هوشمندانه آیندهٔ دیجیتال خود را بسازید!</h2>
+              <p>
+                ما هفت طراح و برنامه‌نویس وب در اردبیل هستیم که به‌عنوان یک تیم کار می‌کنیم.
+                هر کدام در کاری قوی‌تریم و برای ساختن یک تجربهٔ خوب، کنار هم قرار می‌گیریم.
+              </p>
+              <div className="v-why-pillars">
+                {values.map((value, index) => (
+                  <article
+                    className={`v-why-pillar v-why-tone-${["cyan", "amber", "azur"][index]}`}
+                    key={value.title}
+                  >
+                    <span className="v-why-pillar-icon" aria-hidden="true" />
+                    <strong>{value.title}</strong>
+                    <small>{value.text}</small>
+                  </article>
+                ))}
+              </div>
+              <div className="v-why-actions">
+                <a className="v-why-cta" href="#portfolio">
+                  مشاهده نمونه‌کارهای آرتا کد
+                  <ArrowLeft size={16} />
+                </a>
+              </div>
             </div>
-
-            <Faq />
           </div>
         </section>
 
-        <section
-          className="section contact"
-          id="contact"
-          aria-labelledby="contact-title"
-        >
-          <div className="container contact__grid">
-            <div className="contact__intro">
-              <SectionHead
-                index="۰۷"
-                kicker="شروع کنیم"
-                titleId="contact-title"
-                title="از پروژه‌تان برایمان بگویید"
-                lead="فرم را پر کنید؛ برآورد هزینه و زمان را در تلگرام یا با تماس تلفنی می‌گیرید."
-              />
+        <section className="v-section v-clients">
+          <div className="v-container">
+            <h2 className="v-clients-title">مورد اعتماد کسب‌وکارهایی که می‌شناسید</h2>
+            <div className="v-clients-grid">
+              {clientLogos.map((client) => (
+                <span className="v-client" key={client.en}>
+                  <b>{client.en}</b>
+                  <small>{client.fa}</small>
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
 
-              <ul className="contact-list">
-                <li>
-                  <span className="contact-list__icon" aria-hidden="true">
-                    <PhoneIcon />
-                  </span>
-                  <div>
-                    <span>تلفن و واتساپ</span>
-                    <strong className="is-muted">به‌زودی اعلام می‌شود</strong>
+        <section className="v-section v-team" id="team">
+          <div className="v-container">
+            <div className="v-heading">
+              <span className="v-section-kicker">THE TEAM / 03</span>
+              <h2>تیم آرتا کد</h2>
+              <p>با هر کدام مستقیم حرف بزنید؛ هفت نفر، یک استاندارد.</p>
+            </div>
+            <TeamSlider />
+          </div>
+        </section>
+
+        <section className="v-section v-plans" id="plans">
+          <div className="v-container">
+            <div className="v-heading">
+              <span className="v-section-kicker">WEBSITE PLANS / 04</span>
+              <h2>مسیرهای شروع همکاری</h2>
+              <p>قیمت را بعد از گفت‌وگو برآورد می‌کنیم.</p>
+            </div>
+            <div className="v-plans-grid">
+              {plans.map((plan) => (
+                <article className={`v-plan v-plan-${plan.tone}`} key={plan.title}>
+                  <div className="v-plan-top">
+                    <span className="v-plan-symbol" aria-hidden="true">
+                      <ServiceIcon name="award" size={30} />
+                    </span>
+                    <span className="v-plan-badge">{plan.badge}</span>
                   </div>
-                </li>
-                <li>
-                  <span className="contact-list__icon" aria-hidden="true">
-                    <TelegramIcon />
-                  </span>
-                  <div>
-                    <span>تلگرام</span>
-                    <strong className="is-muted">به‌زودی اعلام می‌شود</strong>
+                  <h3>{plan.title}</h3>
+                  <p>{plan.desc}</p>
+                  <ul>
+                    {plan.features.map((feature) => (
+                      <li key={feature}>
+                        <span aria-hidden="true">✓</span>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <a className="v-btn v-btn-white v-plan-cta" href="#contact">
+                    دریافت برآورد
+                    <ArrowLeft size={16} />
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="v-section v-portfolio" id="portfolio">
+          <div className="v-container">
+            <div className="v-heading">
+              <span className="v-section-kicker">SELECTED WORKS / 05</span>
+              <h2>نمونه‌کارهای طراحی وب آرتا کد</h2>
+              <p>منتخبی از پروژه‌های طراحی و توسعهٔ وب‌سایت</p>
+            </div>
+            <ViraPortfolio />
+          </div>
+        </section>
+
+        <section className="v-section v-process" id="process">
+          <div className="v-container">
+            <div className="v-heading">
+              <span className="v-section-kicker">PROCESS / 06</span>
+              <h2>روند کار</h2>
+              <p>چهار قدم روشن تا سایت شما</p>
+            </div>
+            <div className="v-process-grid">
+              {steps.map((step, index) => (
+                <article className="v-process-card" key={step.title}>
+                  <div className={`v-process-art v-process-art--${index + 1}`}>
+                    <span className="v-process-art-num">{faDigits(index + 1)}</span>
+                    <span className="v-process-art-label">STEP {faDigits(index + 1)}</span>
                   </div>
-                </li>
-                <li>
-                  <span className="contact-list__icon" aria-hidden="true">
-                    <PinIcon />
-                  </span>
-                  <div>
-                    <span>محل</span>
-                    <strong>اردبیل</strong>
+                  <div className="v-process-body">
+                    <small>STEP {faDigits(index + 1)}</small>
+                    <h3>{step.title}</h3>
+                    <p>{processNotes[index]}</p>
+                    <a href="#contact">
+                      شروع این مرحله
+                      <ArrowUpLeft size={12} />
+                    </a>
                   </div>
-                </li>
-                <li>
-                  <span className="contact-list__icon" aria-hidden="true">
-                    <ClockIcon />
-                  </span>
-                  <div>
-                    <span>ساعت کاری</span>
-                    <strong className="is-muted">به‌زودی اعلام می‌شود</strong>
-                  </div>
-                </li>
-              </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="v-section v-faq-contact" id="contact">
+          <div className="v-container">
+            <div className="v-heading">
+              <span className="v-section-kicker">FAQ / 07</span>
+              <h2>سؤال‌هایتان را جواب می‌دهیم</h2>
+              <p>اگر جواب سوالتان اینجا نبود، مستقیم برایمان بنویسید.</p>
             </div>
 
-            <ContactForm />
+            <div className="v-faq-contact-grid">
+              <div className="v-faq-col" id="faq">
+                <h3 className="v-subheading">سؤالات رایج</h3>
+                <ViraFaq />
+              </div>
+
+              <div className="v-contact-col">
+                <ViraContactForm />
+                <div className="v-contact-meta">
+                  {contactMeta.map((item) => (
+                    <div key={item.label}>
+                      <span className="v-contact-meta-icon" aria-hidden="true">
+                        <ServiceIcon name={item.icon} size={17} />
+                      </span>
+                      <span>
+                        <small>{item.label}</small>
+                        <strong>{item.value}</strong>
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </main>
 
-      <SiteFooter />
+      <ViraFooter />
     </>
   );
 }

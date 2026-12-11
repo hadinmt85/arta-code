@@ -1,8 +1,7 @@
 import { notFound } from "next/navigation";
-import SiteHeader from "../../components/site-header";
-import SiteFooter from "../../components/site-footer";
-import MemberPhoto from "../../components/member-photo";
-import { ArrowIcon, PinIcon, UsersIcon } from "../../components/icons";
+import ViraHeader from "../../components/vira-header";
+import ViraFooter from "../../components/vira-footer";
+import { ArrowLeft, ArrowUpLeft } from "../../components/vira-icons";
 import { memberBySlug, team } from "../../data";
 
 export function generateStaticParams() {
@@ -13,13 +12,11 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const member = memberBySlug[slug];
 
-  if (!member) {
-    return { title: "عضو پیدا نشد" };
-  }
+  if (!member) return { title: "عضو پیدا نشد" };
 
   return {
     title: member.name,
-    description: `${member.name} — ${member.role} در تیم طراحی و برنامه‌نویسی وب اردبیل.`,
+    description: `${member.name} — ${member.role} در تیم طراحی و برنامه‌نویسی وب آرتا کد در اردبیل.`,
   };
 }
 
@@ -32,78 +29,60 @@ export default async function TeamMemberPage({ params }) {
   const others = team.filter((item) => item.slug !== member.slug);
 
   return (
-    <div className="profile-page">
-      <SiteHeader />
+    <div className="v-profile">
+      <ViraHeader />
 
-      <main id="main" className="profile-main">
-        <div className="container">
-          <a className="back-link" href="/#team">
-            <ArrowIcon size={18} />
+      <main id="top" className="v-profile-main">
+        <div className="v-container">
+          <a className="v-back" href="/#team">
+            <ArrowUpLeft size={14} />
             بازگشت به تیم
           </a>
 
-          <div className="profile-grid">
-            <div
-              className="profile-photo"
-              style={{ "--accent": member.color }}
-            >
-              <span className="profile-photo__tape" aria-hidden="true" />
-              <MemberPhoto
-                member={member}
-                className="profile-img"
-                variant="profile"
-                width="480"
-                height="600"
-              />
+          <div className="v-profile-grid">
+            <div className="v-profile-photo" style={{ "--accent": member.color }}>
+              {member.photo ? (
+                <img src={member.photo} alt={member.name} width="480" height="600" />
+              ) : (
+                <span className="v-avatar-fallback" aria-hidden="true">
+                  {member.initial}
+                </span>
+              )}
             </div>
 
-            <div className="profile-info">
-              <span className="kicker">
-                <span className="kicker__index">۰۳</span>
-                عضو تیم
-              </span>
+            <div className="v-profile-info">
+              <span className="v-section-kicker">THE TEAM / 03</span>
               <h1>{member.name}</h1>
-              <p
-                className="profile-role"
-                style={{ "--accent": member.color }}
-              >
-                {member.role}
+              <span className="v-profile-role">{member.role}</span>
+              <p className="v-profile-lead">
+                یکی از هفت نفر تیم آرتا کد در اردبیل. برای صحبت دربارهٔ پروژه، مستقیم با ما
+                در تماس باشید و دربارهٔ ایده‌تان حرف بزنیم.
               </p>
-              <p className="profile-lead">
-                یکی از هفت نفر تیم طراحی و برنامه‌نویسی وب در اردبیل. برای صحبت
-                دربارهٔ پروژه، مستقیم با ما در تماس باشید.
-              </p>
-
-              <div className="profile-actions">
-                <a className="btn btn--orange" href="/#contact">
+              <div className="v-profile-actions">
+                <a className="v-btn v-btn-primary" href="/#contact">
                   درخواست برآورد
-                  <ArrowIcon />
+                  <ArrowLeft size={16} />
                 </a>
-                <a className="btn" href="/#work">
+                <a className="v-btn v-btn-ghost" href="/#portfolio">
                   نمونه‌کارهای تیم
                 </a>
-              </div>
-
-              <div className="profile-meta">
-                <span>
-                  <PinIcon size={18} />
-                  اردبیل
-                </span>
-                <span>
-                  <UsersIcon size={18} />
-                  ۷ نفر، یک تیم
-                </span>
               </div>
             </div>
           </div>
 
-          <section className="profile-others" aria-labelledby="others-title">
+          <section className="v-profile-others" aria-labelledby="others-title">
             <h2 id="others-title">بقیهٔ تیم</h2>
             <ul>
               {others.map((item) => (
                 <li key={item.slug}>
                   <a href={`/team/${item.slug}`}>
-                    <MemberPhoto member={item} className="mini-img" />
+                    {item.photo ? (
+                      <img src={item.photo} alt={item.name} width="48" height="48" loading="lazy" />
+                    ) : (
+                      <span className="v-avatar-fallback" style={{ "--accent": item.color }} aria-hidden="true">
+                        {item.initial}
+                      </span>
+                    )}
                     <span>
                       <strong>{item.short}</strong>
                       <small>{item.role}</small>
@@ -116,7 +95,7 @@ export default async function TeamMemberPage({ params }) {
         </div>
       </main>
 
-      <SiteFooter />
+      <ViraFooter />
     </div>
   );
 }
