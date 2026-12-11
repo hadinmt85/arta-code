@@ -216,9 +216,24 @@ export default function HomePage() {
         <section className="v-why" id="about">
           <div className="v-why-photo" aria-hidden="true">
             <div className="v-why-collage">
-              {team.slice(0, 4).map((member) => (
-                <img src={member.photo} alt="" key={member.slug} loading="lazy" />
+              {team.map((member) => (
+                <div className="v-why-face" key={member.slug}>
+                  {member.photo ? (
+                    <img src={member.photo} alt="" loading="eager" />
+                  ) : (
+                    <span
+                      className="v-why-initial"
+                      style={{ "--accent": member.color }}
+                    >
+                      {member.initial}
+                    </span>
+                  )}
+                </div>
               ))}
+              <div className="v-why-team-badge">
+                <img src="/images/logos.png" alt="" width="42" height="42" />
+                <span>۷ نفر، یک تیم</span>
+              </div>
             </div>
             <div className="v-why-photo-overlay" />
           </div>
