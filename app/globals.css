@@ -1298,6 +1298,19 @@ ul {
   line-height: 1.5;
 }
 
+.v-project-author {
+  display: block;
+  margin-top: 2px;
+  color: #8ea2c4;
+  font-size: 9.5px;
+  line-height: 1.6;
+}
+
+.v-project-author b {
+  color: #c6d6ee;
+  font-weight: 600;
+}
+
 .v-project-link {
   display: grid;
   width: 38px;
@@ -1933,6 +1946,60 @@ ul {
   margin-top: 22px;
 }
 
+.v-profile-projects {
+  margin-top: 52px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.v-profile-projects-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.v-profile-projects-head h2 {
+  margin-top: 2px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.v-profile-project-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.v-profile-empty {
+  display: flex;
+  min-height: 150px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px dashed #2c4671;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.025);
+  text-align: center;
+}
+
+.v-profile-empty span {
+  color: var(--cyan);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.v-profile-empty p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
 .v-profile-others {
   margin-top: 56px;
   padding-top: 24px;
@@ -2214,6 +2281,10 @@ ul {
 
   .v-profile-others ul {
     display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .v-profile-project-grid {
     grid-template-columns: 1fr;
   }
 }

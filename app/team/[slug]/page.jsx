@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import ViraHeader from "../../components/vira-header";
 import ViraFooter from "../../components/vira-footer";
+import ViraProjectCard from "../../components/vira-project-card";
 import { ArrowLeft, ArrowUpLeft } from "../../components/vira-icons";
 import { memberBySlug, team } from "../../data";
+import { portfolioProjects } from "../../portfolio-data";
 
 export function generateStaticParams() {
   return team.map((member) => ({ slug: member.slug }));
@@ -27,6 +29,9 @@ export default async function TeamMemberPage({ params }) {
   if (!member) notFound();
 
   const others = team.filter((item) => item.slug !== member.slug);
+  const memberProjects = portfolioProjects.filter(
+    (project) => project.member === member.slug,
+  );
 
   return (
     <div className="v-profile">
@@ -69,6 +74,31 @@ export default async function TeamMemberPage({ params }) {
               </div>
             </div>
           </div>
+
+          <section className="v-profile-projects" aria-labelledby="member-projects-title">
+            <div className="v-profile-projects-head">
+              <div>
+                <span className="v-section-kicker">SELECTED WORKS</span>
+                <h2 id="member-projects-title">نمونه‌کارهای {member.short}</h2>
+              </div>
+              <a className="v-btn v-btn-ghost" href="/#portfolio">
+                همهٔ نمونه‌کارها
+              </a>
+            </div>
+
+            {memberProjects.length > 0 ? (
+              <div className="v-project-grid v-profile-project-grid">
+                {memberProjects.map((project) => (
+                  <ViraProjectCard key={project.id} project={project} />
+                ))}
+              </div>
+            ) : (
+              <div className="v-profile-empty">
+                <span>به‌زودی</span>
+                <p>هنوز نمونه‌کاری از {member.short} منتشر نشده است؛ به‌زودی اینجا قرار می‌گیرد.</p>
+              </div>
+            )}
+          </section>
 
           <section className="v-profile-others" aria-labelledby="others-title">
             <h2 id="others-title">بقیهٔ تیم</h2>
