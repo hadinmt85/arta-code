@@ -6,7 +6,7 @@ export default function ViraFooter() {
       <div className="v-container v-footer-grid">
         <div className="v-footer-brand">
           <a className="v-brand" href="/">
-            <img src="/images/arta-logo.svg" alt="" width="48" height="48" />
+            <img src="/images/logos.png" alt="" width="48" height="48" />
             <strong>Arta Code</strong>
           </a>
           <p>

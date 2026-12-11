@@ -39,7 +39,7 @@ export const metadata = {
     title: "Arta Code — تیم طراحی و برنامه‌نویسی وب در اردبیل",
     description:
       "سایت شرکتی، فروشگاه اینترنتی، منوی آنلاین و ربات تلگرام برای کسب‌وکارها می‌سازیم.",
-    images: ["/images/hero-arta.jpg"],
+    images: ["/images/hero-arta2.png"],
   },
 };
 

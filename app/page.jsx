@@ -182,7 +182,7 @@ export default function HomePage() {
             <div className="v-hero-visual">
               <img
                 className="v-hero-img"
-                src="/images/hero-arta.jpg"
+                src="/images/hero-arta2.png"
                 alt="نمای طراحی وب‌سایت و پنل اختصاصی آرتا کد"
                 width="1672"
                 height="941"
@@ -226,7 +226,7 @@ export default function HomePage() {
           <div className="v-container v-why-inner">
             <div className="v-why-body">
               <span className="v-why-mark" aria-hidden="true">
-                <img src="/images/arta-logo.svg" alt="" />
+                <img src="/images/logos.png" alt="" />
               </span>
               <span className="v-why-kicker">درباره ما</span>
               <h2>با آرتا کد هوشمندانه آیندهٔ دیجیتال خود را بسازید!</h2>

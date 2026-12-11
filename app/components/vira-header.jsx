@@ -26,7 +26,7 @@ export default function ViraHeader() {
     <header className="v-header">
       <div className="v-container v-header-inner">
         <a className="v-brand" href="/">
-          <img src="/images/arta-logo.svg" alt="" width="44" height="44" />
+          <img src="/images/logos.png" alt="" width="44" height="44" />
           <strong>Arta Code</strong>
         </a>
 
