@@ -60,7 +60,7 @@ const services = [
 
 const stats = [
   { value: "+۷", label: "متخصص کنار هم", icon: "users" },
-  { value: "+۵", label: "پروژهٔ منتشرشده", icon: "folder" },
+  { value: "+۱۰", label: "پروژهٔ منتشرشده", icon: "folder" },
   { value: "۱۰۰٪", label: "طراحی اختصاصی", icon: "shield" },
 ];
 
@@ -149,7 +149,7 @@ export default function HomePage() {
             <div className="v-hero-copy">
               <h1>
                 <span className="v-hero-line1">آرتا کد،</span>
-                <span className="v-hero-line2">تیم طراحی و برنامه‌نویسی وب در اردبیل</span>
+                <span className="v-hero-line2">تیم طراحی و برنامه‌نویسی وب</span>
               </h1>
               <p className="v-hero-desc">
                 سایت شرکتی، فروشگاه اینترنتی، منوی آنلاین و ربات تلگرام برای کسب‌وکارها
