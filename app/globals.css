@@ -389,7 +389,7 @@ ul {
 }
 
 .v-hero-grid {
-  position: relative;
+  position: static;
   z-index: 2;
   display: flex;
   align-items: center;
@@ -497,6 +497,8 @@ ul {
   object-fit: cover;
   object-position: center;
   filter: saturate(1.04) contrast(1.02);
+  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 88%, transparent 100%);
 }
 
 .v-hero-halo {
@@ -1997,6 +1999,7 @@ ul {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 18px;
+    width: min(900px, calc(100% - 62px));
   }
 
   .v-hero-copy {
@@ -2009,7 +2012,7 @@ ul {
     top: auto;
     width: 100%;
     height: auto;
-    aspect-ratio: 1.43;
+    aspect-ratio: 1.328;
     order: 2;
     transform: none;
   }
@@ -2108,6 +2111,7 @@ ul {
   .v-hero-grid {
     grid-template-columns: 1fr;
     gap: 30px;
+    width: calc(100% - 40px);
   }
 
   .v-hero-visual {
