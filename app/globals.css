@@ -1992,7 +1992,7 @@ ul {
 @media (max-width: 1100px) {
   .v-hero {
     min-height: auto;
-    padding: 40px 0 56px;
+    padding: 34px 0 36px;
   }
 
   .v-hero-grid {
@@ -2014,6 +2014,7 @@ ul {
     height: auto;
     aspect-ratio: 1.328;
     order: 2;
+    align-self: start;
     transform: none;
   }
 
