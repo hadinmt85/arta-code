@@ -1,4 +1,5 @@
 import { memberBySlug } from "../data";
+import { fullPageProjects } from "../portfolio-full-images";
 import type { PortfolioProject } from "../portfolio-data";
 import type { CSSVars } from "../types";
 import { ArrowUpLeft } from "./vira-icons";
@@ -16,11 +17,19 @@ function displayUrl(href: string) {
 export default function ViraProjectCard({ project }: { project: PortfolioProject }) {
   const member = memberBySlug[project.member];
   const url = project.href ? displayUrl(project.href) : "در حال ساخت";
+  const fullImage =
+    project.href && fullPageProjects.has(project.id) ? `/work/full/${project.id}.webp` : undefined;
 
   const media = project.image ? (
-    <div className="v-project-image">
-      <img src={project.image} alt={project.alt ?? project.title} loading="lazy" />
-    </div>
+    fullImage ? (
+      <div className="v-project-scroll">
+        <img src={fullImage} alt={project.alt ?? project.title} loading="lazy" decoding="async" />
+      </div>
+    ) : (
+      <div className="v-project-image">
+        <img src={project.image} alt={project.alt ?? project.title} loading="lazy" />
+      </div>
+    )
   ) : (
     <div
       className="v-project-image v-project-placeholder"

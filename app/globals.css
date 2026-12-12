@@ -557,6 +557,89 @@ ul {
   opacity: 0.38;
 }
 
+/* ---------- Scroll rail + cursor spotlight ---------- */
+
+.v-scroll-rail {
+  position: fixed;
+  left: 18px;
+  top: 50%;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 38px;
+  padding: 6px 0;
+  pointer-events: none;
+  opacity: 0.9;
+  transform: translateY(-50%);
+}
+
+.v-scroll-rail svg {
+  display: block;
+  width: 36px;
+  height: 320px;
+  overflow: visible;
+}
+
+.v-scroll-rail-label {
+  writing-mode: vertical-rl;
+  color: #6d7f9f;
+  font-size: 8px;
+  letter-spacing: 0.26em;
+}
+
+.v-cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 24;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(60, 228, 255, 0.075),
+    transparent 65%
+  );
+}
+
+.v-cursor-spotlight.is-active {
+  opacity: 1;
+}
+
+.v-cursor-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(92, 132, 205, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92, 132, 205, 0.08) 1px, transparent 1px);
+  background-size: 52px 52px;
+  -webkit-mask-image: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    #000 0%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    #000 0%,
+    transparent 72%
+  );
+  opacity: 0.85;
+}
+
+@media (max-width: 1320px) {
+  .v-scroll-rail {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .v-cursor-spotlight {
+    display: none;
+  }
+}
+
 /* ---------- Section heading ---------- */
 
 .v-heading {
@@ -1396,6 +1479,40 @@ ul {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #09152c;
+  container-type: size;
+}
+
+.v-project-scroll {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 0;
+}
+
+.v-project-scroll img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 1.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v-project:hover .v-project-scroll img {
+    transform: translateY(calc(-100% + 100cqh));
+    transition-duration: 5.5s;
+    transition-timing-function: linear;
+  }
+
+  .v-profile-project-grid .v-project:hover .v-project-scroll img {
+    transition-duration: 7.5s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-project-scroll img,
+  .v-project:hover .v-project-scroll img {
+    transition: none;
+    transform: none;
+  }
 }
 
 .v-project-image {

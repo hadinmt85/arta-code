@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import CursorSpotlight from "./components/cursor-spotlight";
+import DnaScrollRail from "./components/dna-scroll-rail";
 import "@fontsource/vazirmatn/300.css";
 import "@fontsource/vazirmatn/400.css";
 import "@fontsource/vazirmatn/500.css";
@@ -56,6 +58,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#top">
           رفتن به محتوای اصلی
         </a>
+        <CursorSpotlight />
+        <DnaScrollRail />
         {children}
       </body>
     </html>
