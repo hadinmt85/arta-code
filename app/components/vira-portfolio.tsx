@@ -9,6 +9,8 @@ const filters = [
   { id: "shop", label: "فروشگاه اینترنتی" },
   { id: "menu", label: "منوی آنلاین" },
   { id: "corporate", label: "سایت شرکتی" },
+  { id: "personal", label: "سایت شخصی" },
+  { id: "clinic", label: "سایت کلینیک" },
   { id: "tool", label: "ابزار آنلاین" },
 ];
 
