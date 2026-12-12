@@ -8,9 +8,11 @@ const filters = [
   { id: "all", label: "همه پروژه‌ها" },
   { id: "shop", label: "فروشگاه اینترنتی" },
   { id: "menu", label: "منوی آنلاین" },
+  { id: "restaurant", label: "سایت رستوران" },
   { id: "corporate", label: "سایت شرکتی" },
   { id: "personal", label: "سایت شخصی" },
   { id: "clinic", label: "سایت کلینیک" },
+  { id: "beauty", label: "سالن زیبایی" },
   { id: "legal", label: "سایت حقوقی" },
   { id: "tool", label: "ابزار آنلاین" },
 ];
