@@ -3,12 +3,23 @@ import type { PortfolioProject } from "../portfolio-data";
 import type { CSSVars } from "../types";
 import { ArrowUpLeft } from "./vira-icons";
 
+function displayUrl(href: string) {
+  try {
+    const url = new URL(href);
+    const path = url.pathname.replace(/\/$/, "");
+    return `${url.hostname.replace(/^www\./, "")}${path}`;
+  } catch {
+    return href.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  }
+}
+
 export default function ViraProjectCard({ project }: { project: PortfolioProject }) {
   const member = memberBySlug[project.member];
+  const url = project.href ? displayUrl(project.href) : "در حال ساخت";
 
   const media = project.image ? (
     <div className="v-project-image">
-      <img src={project.image} alt={project.alt} loading="lazy" />
+      <img src={project.image} alt={project.alt ?? project.title} loading="lazy" />
     </div>
   ) : (
     <div
@@ -17,6 +28,38 @@ export default function ViraProjectCard({ project }: { project: PortfolioProject
     >
       <span>{project.initial}</span>
       <small>جای نمونه‌کار</small>
+    </div>
+  );
+
+  const frame = (
+    <div className={`v-project-browser${project.href ? "" : " v-project-browser--soon"}`}>
+      <div className="v-project-browser-bar">
+        <span className="v-project-dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="v-project-url">
+          <span className="v-project-url-icon" aria-hidden="true">
+            ⌁
+          </span>
+          <span className="v-project-url-text">{url}</span>
+        </span>
+        <span className="v-project-browser-menu" aria-hidden="true">
+          ⋯
+        </span>
+      </div>
+      <div className="v-project-shot">
+        {media}
+        {project.href ? (
+          <span className="v-project-overlay">
+            <span className="v-project-visit">
+              مشاهدهٔ سایت
+              <ArrowUpLeft size={13} />
+            </span>
+          </span>
+        ) : null}
+      </div>
     </div>
   );
 
@@ -30,10 +73,10 @@ export default function ViraProjectCard({ project }: { project: PortfolioProject
           rel="noopener noreferrer"
           aria-label={`مشاهدهٔ ${project.title}`}
         >
-          {media}
+          {frame}
         </a>
       ) : (
-        media
+        frame
       )}
       <div className="v-project-bottom">
         <div>
