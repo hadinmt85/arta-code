@@ -146,7 +146,6 @@ export default function HomePage() {
 
       <main id="top">
         <section className="v-hero">
-          <DnaBackground variant="aurora" className="v-dna-hero" intensity={1.05} />
           <div className="v-hero-halo" aria-hidden="true" />
           <div className="v-container v-hero-grid">
             <div className="v-hero-copy">

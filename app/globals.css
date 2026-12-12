@@ -389,7 +389,7 @@ ul {
 }
 
 .v-hero-grid {
-  position: relative;
+  position: static;
   z-index: 2;
   display: flex;
   align-items: center;
@@ -521,28 +521,6 @@ ul {
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-
-.v-hero .v-dna-hero {
-  z-index: 3;
-  opacity: 0.82;
-  mix-blend-mode: screen;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    #000 44%,
-    rgba(0, 0, 0, 0.55) 48%,
-    transparent 54%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    #000 44%,
-    rgba(0, 0, 0, 0.55) 48%,
-    transparent 54%,
-    transparent 100%
-  );
 }
 
 .v-dna-contact {
@@ -2320,24 +2298,6 @@ ul {
   .v-hero-visual {
     order: 2;
     aspect-ratio: 16 / 10;
-  }
-
-  .v-hero .v-dna-hero {
-    opacity: 0.5;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      transparent 64%,
-      #000 78%,
-      #000 100%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      transparent 64%,
-      #000 78%,
-      #000 100%
-    );
   }
 
   .v-hero-copy h1 {
