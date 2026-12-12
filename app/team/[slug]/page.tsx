@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import ViraHeader from "../../components/vira-header";
 import ViraFooter from "../../components/vira-footer";
 import ViraProjectCard from "../../components/vira-project-card";
+import DnaBackground from "../../components/dna-background";
 import { ArrowLeft, ArrowUpLeft } from "../../components/vira-icons";
 import type { CSSVars } from "../../types";
 import { memberBySlug, team } from "../../data";
@@ -41,6 +42,7 @@ export default async function TeamMemberPage({ params }: TeamPageProps) {
       <ViraHeader />
 
       <main id="top" className="v-profile-main">
+        <DnaBackground variant="neon" className="v-dna-profile" intensity={0.85} />
         <div className="v-container">
           <a className="v-back" href="/#team">
             <ArrowUpLeft size={14} />

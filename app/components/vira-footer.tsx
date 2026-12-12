@@ -1,8 +1,10 @@
 import { ServiceIcon, ArrowLeft } from "./vira-icons";
+import DnaBackground from "./dna-background";
 
 export default function ViraFooter() {
   return (
     <footer className="v-footer" id="footer">
+      <DnaBackground variant="mesh" className="v-dna-footer" intensity={0.9} />
       <div className="v-container v-footer-grid">
         <div className="v-footer-brand">
           <a className="v-brand" href="/">

@@ -4,6 +4,7 @@ import TeamSlider from "./components/team-slider";
 import ViraPortfolio from "./components/vira-portfolio";
 import ViraFaq from "./components/vira-faq";
 import ViraContactForm from "./components/vira-contact-form";
+import DnaBackground from "./components/dna-background";
 import { ServiceIcon, ArrowLeft, ArrowUpLeft } from "./components/vira-icons";
 import type { CSSVars } from "./types";
 import { steps, team, values } from "./data";
@@ -145,6 +146,7 @@ export default function HomePage() {
 
       <main id="top">
         <section className="v-hero">
+          <DnaBackground variant="aurora" className="v-dna-hero" intensity={1.05} />
           <div className="v-hero-halo" aria-hidden="true" />
           <div className="v-container v-hero-grid">
             <div className="v-hero-copy">
@@ -374,6 +376,7 @@ export default function HomePage() {
         </section>
 
         <section className="v-section v-faq-contact" id="contact">
+          <DnaBackground variant="mesh" className="v-dna-contact" intensity={0.85} />
           <div className="v-container">
             <div className="v-heading">
               <span className="v-section-kicker">FAQ / 07</span>
