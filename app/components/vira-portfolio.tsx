@@ -11,6 +11,7 @@ const filters = [
   { id: "corporate", label: "سایت شرکتی" },
   { id: "personal", label: "سایت شخصی" },
   { id: "clinic", label: "سایت کلینیک" },
+  { id: "legal", label: "سایت حقوقی" },
   { id: "tool", label: "ابزار آنلاین" },
 ];
 
