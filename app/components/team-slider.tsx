@@ -2,27 +2,32 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { team } from "../data";
+import { team, type TeamMember } from "../data";
+import type { CSSVars } from "../types";
 import { ArrowLeft, ArrowUpLeft } from "./vira-icons";
 
-function TeamAvatar({ member }) {
+function TeamAvatar({ member }: { member: TeamMember }) {
   if (member.photo) {
     return <img src={member.photo} alt={member.name} loading="lazy" />;
   }
   return (
-    <span className="v-avatar-fallback" style={{ "--accent": member.color }} aria-hidden="true">
+    <span
+      className="v-avatar-fallback"
+      style={{ "--accent": member.color } as CSSVars}
+      aria-hidden="true"
+    >
       {member.initial}
     </span>
   );
 }
 
 export default function TeamSlider() {
-  const trackRef = useRef(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
 
-  const scroll = (direction) => {
+  const scroll = (direction: "prev" | "next") => {
     const viewport = trackRef.current;
     if (!viewport) return;
-    const card = viewport.querySelector(".v-team-card");
+    const card = viewport.querySelector<HTMLElement>(".v-team-card");
     const amount = card ? card.offsetWidth + 20 : 380;
     viewport.scrollBy({
       left: direction === "next" ? -amount : amount,

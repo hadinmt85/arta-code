@@ -3,6 +3,7 @@ import ViraHeader from "../../components/vira-header";
 import ViraFooter from "../../components/vira-footer";
 import ViraProjectCard from "../../components/vira-project-card";
 import { ArrowLeft, ArrowUpLeft } from "../../components/vira-icons";
+import type { CSSVars } from "../../types";
 import { memberBySlug, team } from "../../data";
 import { portfolioProjects } from "../../portfolio-data";
 
@@ -10,7 +11,9 @@ export function generateStaticParams() {
   return team.map((member) => ({ slug: member.slug }));
 }
 
-export async function generateMetadata({ params }) {
+type TeamPageProps = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: TeamPageProps) {
   const { slug } = await params;
   const member = memberBySlug[slug];
 
@@ -22,7 +25,7 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function TeamMemberPage({ params }) {
+export default async function TeamMemberPage({ params }: TeamPageProps) {
   const { slug } = await params;
   const member = memberBySlug[slug];
 
@@ -45,7 +48,7 @@ export default async function TeamMemberPage({ params }) {
           </a>
 
           <div className="v-profile-grid">
-            <div className="v-profile-photo" style={{ "--accent": member.color }}>
+            <div className="v-profile-photo" style={{ "--accent": member.color } as CSSVars}>
               {member.photo ? (
                 <img src={member.photo} alt={member.name} width="480" height="600" />
               ) : (
@@ -109,7 +112,7 @@ export default async function TeamMemberPage({ params }) {
                     {item.photo ? (
                       <img src={item.photo} alt={item.name} width="48" height="48" loading="lazy" />
                     ) : (
-                      <span className="v-avatar-fallback" style={{ "--accent": item.color }} aria-hidden="true">
+                      <span className="v-avatar-fallback" style={{ "--accent": item.color } as CSSVars} aria-hidden="true">
                         {item.initial}
                       </span>
                     )}

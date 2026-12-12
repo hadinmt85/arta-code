@@ -1,4 +1,15 @@
-export const team = [
+export interface TeamMember {
+  slug: string;
+  name: string;
+  short: string;
+  role: string;
+  photo: string | null;
+  initial: string;
+  color: string;
+  lead?: boolean;
+}
+
+export const team: TeamMember[] = [
   {
     slug: "amirreza",
     name: "امیررضا محمدی افضل",
@@ -65,7 +76,9 @@ export const team = [
   },
 ];
 
-export const memberBySlug = Object.fromEntries(team.map((m) => [m.slug, m]));
+export const memberBySlug: Record<string, TeamMember> = Object.fromEntries(
+  team.map((m) => [m.slug, m]),
+);
 
 export const projects = [
   {

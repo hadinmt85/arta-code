@@ -1,7 +1,9 @@
 import { memberBySlug } from "../data";
+import type { PortfolioProject } from "../portfolio-data";
+import type { CSSVars } from "../types";
 import { ArrowUpLeft } from "./vira-icons";
 
-export default function ViraProjectCard({ project }) {
+export default function ViraProjectCard({ project }: { project: PortfolioProject }) {
   const member = memberBySlug[project.member];
 
   const media = project.image ? (
@@ -11,7 +13,7 @@ export default function ViraProjectCard({ project }) {
   ) : (
     <div
       className="v-project-image v-project-placeholder"
-      style={{ "--accent": project.accent }}
+      style={{ "--accent": project.accent } as CSSVars}
     >
       <span>{project.initial}</span>
       <small>جای نمونه‌کار</small>

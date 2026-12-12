@@ -1,4 +1,17 @@
-export const portfolioProjects = [
+export interface PortfolioProject {
+  id: string;
+  title: string;
+  category: string;
+  filter: string;
+  member: string;
+  image?: string;
+  alt?: string;
+  href?: string;
+  initial?: string;
+  accent?: string;
+}
+
+export const portfolioProjects: PortfolioProject[] = [
   {
     id: "fesqely",
     title: "فسقلی‌شاپ",

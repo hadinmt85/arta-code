@@ -5,6 +5,7 @@ import ViraPortfolio from "./components/vira-portfolio";
 import ViraFaq from "./components/vira-faq";
 import ViraContactForm from "./components/vira-contact-form";
 import { ServiceIcon, ArrowLeft, ArrowUpLeft } from "./components/vira-icons";
+import type { CSSVars } from "./types";
 import { steps, team, values } from "./data";
 
 const services = [
@@ -134,7 +135,7 @@ const contactMeta = [
   { icon: "clock", label: "ساعت کاری", value: "به‌زودی اعلام می‌شود" },
 ];
 
-const faDigits = (value) =>
+const faDigits = (value: number) =>
   String(value).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
 
 export default function HomePage() {
@@ -223,7 +224,7 @@ export default function HomePage() {
                   ) : (
                     <span
                       className="v-why-initial"
-                      style={{ "--accent": member.color }}
+                      style={{ "--accent": member.color } as CSSVars}
                     >
                       {member.initial}
                     </span>
