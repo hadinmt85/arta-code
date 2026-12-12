@@ -552,6 +552,8 @@ ul {
 }
 
 .v-dna-profile {
+  inset: 0 0 auto 0;
+  height: min(100vh, 820px);
   opacity: 0.38;
 }
 
@@ -1929,6 +1931,9 @@ ul {
   position: relative;
   overflow: hidden;
   padding: 60px 0 80px;
+  background:
+    radial-gradient(46% 56% at 18% 16%, rgba(53, 119, 255, 0.14), transparent 66%),
+    radial-gradient(42% 52% at 80% 40%, rgba(139, 92, 246, 0.09), transparent 66%);
 }
 
 .v-profile-main > .v-container {

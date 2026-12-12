@@ -356,20 +356,6 @@ function drawNeon(
   ctx.save();
   ctx.globalCompositeOperation = "lighter";
 
-  const glow = ctx.createRadialGradient(
-    width * 0.2,
-    height * 0.5,
-    0,
-    width * 0.2,
-    height * 0.5,
-    height * 0.72,
-  );
-  glow.addColorStop(0, rgba("#3577ff", 0.13 * strength));
-  glow.addColorStop(0.52, rgba("#8b5cf6", 0.04 * strength));
-  glow.addColorStop(1, rgba("#3577ff", 0));
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, width, height);
-
   const drawHelix = (
     centerX: number,
     amplitude: number,
@@ -381,7 +367,7 @@ function drawNeon(
     const wave = (Math.PI * 2 * 2.15) / Math.max(height, 1);
     const yStart = -height * 0.12;
     const yEnd = height * 1.12;
-    const step = Math.max(3, height / 280);
+    const step = Math.max(5, height / 180);
 
     const gradient = ctx.createLinearGradient(0, 0, 0, height);
     gradient.addColorStop(0, rgba("#3ce4ff", 0.7 * strength * alphaScale));
@@ -397,20 +383,16 @@ function drawNeon(
         else ctx.lineTo(x, y);
       }
       ctx.strokeStyle = gradient;
-      ctx.globalAlpha = 0.075 * strength * alphaScale;
-      ctx.lineWidth = lineWidth * 7;
-      ctx.shadowBlur = 30;
-      ctx.shadowColor = rgba("#3577ff", 0.4);
+      ctx.globalAlpha = 0.06 * strength * alphaScale;
+      ctx.lineWidth = lineWidth * 8;
       ctx.stroke();
 
-      ctx.globalAlpha = 0.9 * strength * alphaScale;
+      ctx.globalAlpha = 0.92 * strength * alphaScale;
       ctx.lineWidth = lineWidth;
-      ctx.shadowBlur = 14;
-      ctx.shadowColor = rgba("#3ce4ff", 0.32);
       ctx.stroke();
     }
 
-    const rungStep = Math.max(19, height / 42);
+    const rungStep = Math.max(26, height / 32);
     for (let y = 0; y <= height; y += rungStep) {
       const angle = y * wave + phase;
       const x1 = centerX + Math.sin(angle) * amplitude;
@@ -420,33 +402,30 @@ function drawNeon(
       ctx.globalAlpha = (0.03 + 0.13 * depth) * strength * alphaScale;
       ctx.strokeStyle = color;
       ctx.lineWidth = 0.8;
-      ctx.shadowBlur = 0;
       ctx.beginPath();
       ctx.moveTo(x1, y);
       ctx.lineTo(x2, y);
       ctx.stroke();
 
-      ctx.globalAlpha = (0.2 + 0.45 * depth) * strength * alphaScale;
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(x1, y, 1 + depth * 1.6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(x2, y, 0.8 + depth * 1.3, 0, Math.PI * 2);
-      ctx.fill();
+      if (depth > 0.22) {
+        ctx.globalAlpha = (0.2 + 0.45 * depth) * strength * alphaScale;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x1, y, 1 + depth * 1.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x2, y, 0.8 + depth * 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
-    for (let spark = 0; spark < 3; spark += 1) {
-      const progress = ((time * 0.055 + spark * 0.31 + phaseOffset * 0.12) % 1) * height;
+    for (let spark = 0; spark < 2; spark += 1) {
+      const progress = ((time * 0.055 + spark * 0.42 + phaseOffset * 0.12) % 1) * height;
       const angle = progress * wave + phase;
       const x = centerX + Math.sin(angle) * amplitude;
-      const sparkGlow = ctx.createRadialGradient(x, progress, 0, x, progress, 18);
-      sparkGlow.addColorStop(0, rgba("#dffbff", 0.65 * strength * alphaScale));
-      sparkGlow.addColorStop(0.3, rgba("#3ce4ff", 0.25 * strength * alphaScale));
-      sparkGlow.addColorStop(1, rgba("#3577ff", 0));
-      ctx.fillStyle = sparkGlow;
+      ctx.fillStyle = rgba("#dffbff", 0.18 * strength * alphaScale);
       ctx.beginPath();
-      ctx.arc(x, progress, 18, 0, Math.PI * 2);
+      ctx.arc(x, progress, 13, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = rgba("#ffffff", 0.8 * strength * alphaScale);
       ctx.beginPath();
@@ -501,6 +480,7 @@ export default function DnaBackground({
     let state = createState(variant, width, height);
     let elapsed = 1.4;
     let last = performance.now();
+    let lastDraw = 0;
     let raf = 0;
     let inView = true;
 
@@ -511,7 +491,7 @@ export default function DnaBackground({
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
       canvas.width = Math.round(width * dpr);
@@ -539,7 +519,10 @@ export default function DnaBackground({
       last = now;
       if (!reduced && inView && !document.hidden) {
         elapsed += delta * speed;
-        draw();
+        if (now - lastDraw >= 1000 / 30) {
+          draw();
+          lastDraw = now;
+        }
       }
       raf = requestAnimationFrame(frame);
     };
