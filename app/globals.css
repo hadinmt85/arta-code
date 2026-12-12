@@ -1478,7 +1478,10 @@ ul {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #09152c;
+  background-color: #09152c;
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: cover;
   container-type: size;
 }
 

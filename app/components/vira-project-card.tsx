@@ -58,7 +58,10 @@ export default function ViraProjectCard({ project }: { project: PortfolioProject
           ⋯
         </span>
       </div>
-      <div className="v-project-shot">
+      <div
+        className="v-project-shot"
+        style={project.image ? { backgroundImage: `url(${project.image})` } : undefined}
+      >
         {media}
         {project.href ? (
           <span className="v-project-overlay">
